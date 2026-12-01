@@ -48,6 +48,10 @@
         .sporsmalstekst {
             margin-bottom: .5rem;
         }
+        ul.no-margin {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
     </style>
 </head>
 
@@ -80,7 +84,7 @@
         <section id="arbeidstid">
             {{#if arbeidstid.arbeidstakerList}}
                 <h2>Endringer i jobb som arbeidstaker</h2>
-                <ul class="li-style-none ul-no-indent">
+                <ul class="li-style-none ul-no-indent no-margin">
                     {{#each arbeidstid.arbeidstakerList as |arbeidsgiver|~}}
                         <li>
                             <h3 class="endringsmelding_arbeidssted-tittel">{{arbeidsgiver.organisasjonsnavn}} <span class="orgnr">({{arbeidsgiver.organisasjonsnummer}})</span></h3>
@@ -98,10 +102,10 @@
                                 {{/eq}}
                             {{/if}}
                             {{> partial/arbeid/arbeidstidinfoPartial arbeidstidinfo=arbeidsgiver.arbeidstidInfo}}
+                            <br/>
                         </li>
                     {{/each}}
                 </ul>
-                <br/>
             {{/if}}
 
             {{#if arbeidstid.frilanserArbeidstidInfo}}
@@ -113,7 +117,6 @@
             {{#if arbeidstid.selvstendigNæringsdrivendeArbeidstidInfo}}
                 <h2>Endringer i jobb som selvstendig næringsdrivende</h2>
                 {{> partial/arbeid/arbeidstidinfoPartial arbeidstidinfo=arbeidstid.selvstendigNæringsdrivendeArbeidstidInfo}}
-                <br/>
             {{/if}}
 
         </section>
