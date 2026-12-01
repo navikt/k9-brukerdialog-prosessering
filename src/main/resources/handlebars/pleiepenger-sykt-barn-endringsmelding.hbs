@@ -37,12 +37,12 @@
         .endringsmelding_arbeidstid_tabell .arbeidstid {
             width: 50%;
         }
-        h3.arbeidssted-tittel {
+        h3.endringsmelding_arbeidssted-tittel {
             font-size: 16px;
             padding-top: 1rem;
             margin-bottom: 1rem;
         }
-        h3.arbeidssted-tittel .orgnr {
+        h3.endringsmelding_arbeidssted-tittel .orgnr {
             font-weight: normal;
         }
         .sporsmalstekst {
@@ -64,7 +64,7 @@
         <section id="ukjenteArbeidsforhold">
             <h2>Nytt arbeidsforhold</h2>
             {{#each ukjenteArbeidsforhold as |forhold|~}}
-                <h3 class="arbeidssted-tittel">{{forhold.organisasjonsnavn}} <span class="orgnr">({{forhold.organisasjonsnummer}})</span></h3>
+                <h3 class="endringsmelding_arbeidssted-tittel">{{forhold.organisasjonsnavn}} <span class="orgnr">({{forhold.organisasjonsnummer}})</span></h3>
                 <p class="sporsmalstekst">Er ansatt hos {{forhold.organisasjonsnavn}} i perioden med pleiepenger?</p>
                 <p>{{ jaNeiSvar forhold.erAnsatt }}</p><br/>
 
@@ -83,7 +83,7 @@
                 <ul class="li-style-none ul-no-indent">
                     {{#each arbeidstid.arbeidstakerList as |arbeidsgiver|~}}
                         <li>
-                            <h3 class="arbeidssted-tittel">{{arbeidsgiver.organisasjonsnavn}} <span class="orgnr">({{arbeidsgiver.organisasjonsnummer}})</span></h3>
+                            <h3 class="endringsmelding_arbeidssted-tittel">{{arbeidsgiver.organisasjonsnavn}} <span class="orgnr">({{arbeidsgiver.organisasjonsnummer}})</span></h3>
 
                             {{#if arbeidsgiver.ukjentArbeidsforhold.arbeiderIPerioden}}
                                 <p class="sporsmalstekst">I perioden med pleiepenger, hvilken situasjon gjelder for deg hos {{arbeidsgiver.organisasjonsnavn}}?</p>
