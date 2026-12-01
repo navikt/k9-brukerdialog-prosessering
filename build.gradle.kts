@@ -53,6 +53,11 @@ val auth0Version = "4.6.2"
 val tikaVersion = "4.2.0"
 val aivenFakeGCSServerVersion = "0.3.0"
 
+// Tomcat 11.0.27 (Spring Boot 4.1.2/4.1.3) avviser requester med mer enn 10 språk i Accept-Language.
+// Fikset i Tomcat 11.0.29. Kan fjernes ved oppgradering til Spring Boot 4.1.4 / 4.2.1 eller nyere.
+// https://github.com/spring-projects/spring-boot/issues/52917
+extra["tomcat.version"] = "11.0.29"
+
 dependencies {
 	implementation("no.nav.security:token-validation-spring:$tokenSupportVersion")
 	implementation("no.nav.security:token-client-spring:$tokenSupportVersion")
