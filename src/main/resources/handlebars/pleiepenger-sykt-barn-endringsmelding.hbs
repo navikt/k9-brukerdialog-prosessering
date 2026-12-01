@@ -16,6 +16,39 @@
         <bookmark name="Samtykke" href="#samtykke"/>
     </bookmarks>
     {{#block 'style-common' }} {{/block}}
+    <style>
+        .endringsmelding_arbeidstid_tabell {
+            table-layout: fixed;
+        }
+
+        .endringsmelding_arbeidstid_tabell th,
+        .endringsmelding_arbeidstid_tabell td {
+            font-size: 14px;
+        }
+
+        .endringsmelding_arbeidstid_tabell .uke {
+            width: 10%;
+        }
+
+        .endringsmelding_arbeidstid_tabell .periode {
+            width: 40%;
+        }
+
+        .endringsmelding_arbeidstid_tabell .arbeidstid {
+            width: 50%;
+        }
+        h3.arbeidssted-tittel {
+            font-size: 16px;
+            padding-top: 1rem;
+            margin-bottom: 1rem;
+        }
+        h3.arbeidssted-tittel .orgnr {
+            font-weight: normal;
+        }
+        .sporsmalstekst {
+            margin-bottom: .5rem;
+        }
+    </style>
 </head>
 
 <body>
@@ -30,17 +63,16 @@
     {{#if ukjenteArbeidsforhold}}
         <section id="ukjenteArbeidsforhold">
             <h2>Nytt arbeidsforhold</h2>
-        {{#each ukjenteArbeidsforhold as |forhold|~}}
-            <p><b>{{forhold.organisasjonsnavn}}</b> ({{forhold.organisasjonsnummer}})</p>
-            <p class="sporsmalstekst">Er ansatt hos {{forhold.organisasjonsnavn}} i perioden med pleiepenger?</p>
-            <p>{{ jaNeiSvar forhold.erAnsatt }}</p><br/>
+            {{#each ukjenteArbeidsforhold as |forhold|~}}
+                <h3 class="arbeidssted-tittel">{{forhold.organisasjonsnavn}} <span class="orgnr">({{forhold.organisasjonsnummer}})</span></h3>
+                <p class="sporsmalstekst">Er ansatt hos {{forhold.organisasjonsnavn}} i perioden med pleiepenger?</p>
+                <p>{{ jaNeiSvar forhold.erAnsatt }}</p><br/>
 
-        {{#if forhold.normalarbeidstid}}
-            <p class="sporsmalstekst">Hvor mange timer jobber du normalt per uke hos {{forhold.organisasjonsnavn}}?</p>
-            <p>{{forhold.normalarbeidstid.timerPerUke}}</p>
-        {{/if}}
-            <br/>
-        {{/each}}
+                {{#if forhold.normalarbeidstid}}
+                    <p class="sporsmalstekst">Hvor mange timer jobber du normalt per uke hos {{forhold.organisasjonsnavn}}?</p>
+                    <p>{{forhold.normalarbeidstid.timerPerUke}}</p>
+                {{/if}}
+            {{/each}}
         </section>
     {{/if}}
 
@@ -51,7 +83,7 @@
                 <ul class="li-style-none ul-no-indent">
                     {{#each arbeidstid.arbeidstakerList as |arbeidsgiver|~}}
                         <li>
-                            <b>{{arbeidsgiver.organisasjonsnavn}}</b> ({{arbeidsgiver.organisasjonsnummer}}) <br/>
+                            <h3 class="arbeidssted-tittel">{{arbeidsgiver.organisasjonsnavn}} <span class="orgnr">({{arbeidsgiver.organisasjonsnummer}})</span></h3>
 
                             {{#if arbeidsgiver.ukjentArbeidsforhold.arbeiderIPerioden}}
                                 <p class="sporsmalstekst">I perioden med pleiepenger, hvilken situasjon gjelder for deg hos {{arbeidsgiver.organisasjonsnavn}}?</p>
@@ -65,8 +97,7 @@
                                     <p>Jeg kombinerer delvis jobb med pleiepenger</p>
                                 {{/eq}}
                             {{/if}}
-
-                            {{> partial/arbeid/arbeidstidinfoPartial arbeidstidinfo=arbeidsgiver.arbeidstidInfo}}<br/>
+                            {{> partial/arbeid/arbeidstidinfoPartial arbeidstidinfo=arbeidsgiver.arbeidstidInfo}}
                         </li>
                     {{/each}}
                 </ul>
