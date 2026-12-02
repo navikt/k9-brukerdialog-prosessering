@@ -45,15 +45,18 @@
         <h2>Medlemskap i folketrygden</h2>
         <p class="sporsmalstekst">Har du bodd sammenhengende i Norge de fem siste årene?</p>
         <p>{{ jaNeiSvar medlemskap.harBoddINorge }}</p>
+        <br/>
 
         {{#isNotNull medlemskap.harJobbetINorge}}
             <p class="sporsmalstekst">Har du jobbet sammenhengende i Norge de siste fem årene?</p>
             <p>{{ jaNeiSvar medlemskap.harJobbetINorge }}</p>
+            <br/>
         {{/isNotNull}}
 
         {{#isNotNull medlemskap.harJobbetUtenforNorge}}
             <p class="sporsmalstekst">Har du jobbet utenfor Norge de fem siste årene?</p>
             <p>{{ jaNeiSvar medlemskap.harJobbetUtenforNorge }}</p>
+            <br/>
         {{/isNotNull}}
 
         {{#if medlemskap.utenlandsopphold}}
@@ -71,6 +74,7 @@
                     </li>
                 {{/each}}
             </ul>
+            <br/>
         {{/if}}
     </section>
 
@@ -90,23 +94,19 @@
 
     <section id="barn">
         <h2>Barn</h2>
-        <p class="sporsmalstekst">Barn vi har registrert på deg:</p>
+        <p class="sporsmalstekst">Barn registrert på deg i Folkeregisteret:</p>
         {{#if barn.folkeregistrerteBarn}}
             <ul>
                 {{#each barn.folkeregistrerteBarn as |dineBarn|}}
                     <li>{{dineBarn.navn}}</li>
                 {{/each}}
             </ul>
-
-            <p class="sporsmalstekst">Stemmer informasjon om barn(a)?</p>
-            <p>{{ jaNeiSvar barn.barnErRiktig }}</p>
         {{else}}
             <p>Vi har ikke registrert at du har barn.</p>
-
             <br/>
-            <p class="sporsmalstekst">Stemmer det at du ikke har barn?</p>
-            <p>{{ jaNeiSvar barn.barnErRiktig }}</p>
         {{/if}}
+        <p class="sporsmalstekst">Stemmer opplysningene vi har om registrerte barn?</p>
+        <p>{{ jaNeiSvar barn.barnErRiktig }}</p>
     </section>
 
     <!-- SAMTYKKE -->
