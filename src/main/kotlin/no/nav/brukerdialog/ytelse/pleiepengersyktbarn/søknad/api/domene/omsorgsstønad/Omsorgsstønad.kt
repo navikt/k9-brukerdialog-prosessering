@@ -2,6 +2,8 @@ package no.nav.brukerdialog.ytelse.pleiepengersyktbarn.søknad.api.domene.omsorg
 
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
+import io.swagger.v3.oas.annotations.media.DiscriminatorMapping
+import io.swagger.v3.oas.annotations.media.Schema
 import no.nav.brukerdialog.ytelse.pleiepengersyktbarn.søknad.api.domene.arbeid.NULL_TIMER
 import no.nav.k9.søknad.felles.type.Periode
 import no.nav.k9.søknad.ytelse.psb.v1.arbeidstid.ArbeidstidInfo
@@ -19,6 +21,14 @@ import java.time.LocalDate
     JsonSubTypes.Type(value = OmsorgsstønadMottarIkke::class, name = "MOTTAR_IKKE"),
     JsonSubTypes.Type(value = OmsorgsstønadMottarDelerAvPerioden::class, name = "MOTTAR_I_DELER_AV_PERIODEN"),
     JsonSubTypes.Type(value = OmsorgsstønadMottarHelePerioden::class, name = "MOTTAR_I_HELE_PERIODEN")
+)
+@Schema(
+    discriminatorProperty = "type",
+    discriminatorMapping = [
+        DiscriminatorMapping(value = "MOTTAR_IKKE", schema = OmsorgsstønadMottarIkke::class),
+        DiscriminatorMapping(value = "MOTTAR_I_DELER_AV_PERIODEN", schema = OmsorgsstønadMottarDelerAvPerioden::class),
+        DiscriminatorMapping(value = "MOTTAR_I_HELE_PERIODEN", schema = OmsorgsstønadMottarHelePerioden::class),
+    ]
 )
 sealed class Omsorgsstønad(
     open val type: OmsorgsstønadType,
