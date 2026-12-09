@@ -3,6 +3,8 @@ package no.nav.brukerdialog.ytelse.pleiepengersyktbarn.søknad.api.domene.foster
 import com.fasterxml.jackson.annotation.JsonSubTypes
 import com.fasterxml.jackson.annotation.JsonTypeInfo
 import io.swagger.v3.oas.annotations.Hidden
+import io.swagger.v3.oas.annotations.media.DiscriminatorMapping
+import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.validation.constraints.AssertTrue
 import java.time.LocalDate
 
@@ -18,6 +20,15 @@ import java.time.LocalDate
     JsonSubTypes.Type(value = FosterhjemsgodtgjørelseFrikjøpt::class, name = "MOTTAR_FRIKJØPT"),
     JsonSubTypes.Type(value = FosterhjemsgodtgjørelseIkkeFrikjøpt::class, name = "MOTTAR_I_DELER_AV_PERIODEN"),
     JsonSubTypes.Type(value = FosterhjemsgodtgjørelseIkkeFrikjøpt::class, name = "MOTTAR_I_HELE_PERIODEN")
+)
+@Schema(
+    discriminatorProperty = "type",
+    discriminatorMapping = [
+        DiscriminatorMapping(value = "MOTTAR_IKKE", schema = FosterhjemsgodtgjørelseMottarIkke::class),
+        DiscriminatorMapping(value = "MOTTAR_FRIKJØPT", schema = FosterhjemsgodtgjørelseFrikjøpt::class),
+        DiscriminatorMapping(value = "MOTTAR_I_DELER_AV_PERIODEN", schema = FosterhjemsgodtgjørelseIkkeFrikjøpt::class),
+        DiscriminatorMapping(value = "MOTTAR_I_HELE_PERIODEN", schema = FosterhjemsgodtgjørelseIkkeFrikjøpt::class),
+    ]
 )
 sealed class Fosterhjemgodtgjørelse(
     open val type: FosterhjemgodtgjørelseType,
