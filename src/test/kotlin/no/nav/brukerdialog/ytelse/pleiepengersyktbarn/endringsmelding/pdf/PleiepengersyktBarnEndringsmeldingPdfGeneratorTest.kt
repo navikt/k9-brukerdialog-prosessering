@@ -30,6 +30,8 @@ import java.time.Duration
 import java.time.LocalDate
 import java.time.ZonedDateTime
 import java.util.*
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
 
 class PleiepengersyktBarnEndringsmeldingPdfGeneratorTest {
 
@@ -42,6 +44,18 @@ class PleiepengersyktBarnEndringsmeldingPdfGeneratorTest {
     //@Ignore
     fun `opprett lesbar oppsummerings-PDF`() {
         genererOppsummeringsPdfer(true)
+    }
+
+    @Test
+    fun `arbeidstid i PDF vises uten normaltid og summeres for virkedagene i perioden`() {
+        val html = generator.genererHTML(
+            fullGyldigEndringsmelding(søknadsId = UUID.randomUUID().toString())
+                .pdfData()
+        )
+
+        assertFalse(html.contains("Normalt"))
+        assertTrue(html.contains("37 timer og 18 minutter"))
+        assertTrue(html.contains("8 timer og 18 minutter"))
     }
 
     private companion object {
@@ -69,7 +83,9 @@ class PleiepengersyktBarnEndringsmeldingPdfGeneratorTest {
                                     .medOrganisasjonsnavn("Something Fishy AS")
                                     .medErAnsatt(true)
                                     .medArbeiderIPerioden(ArbeiderIPeriodenSvar.HELT_FRAVÆR)
-                                    .medNormalarbeidstid(NormalArbeidstid().medTimerPerUke(Duration.ofHours(8))),
+                                    .medNormalarbeidstid(
+                                        NormalArbeidstid().medTimerPerUke(Duration.ofHours(8).plusMinutes(18))
+                                    ),
                                 UkjentArbeidsforhold()
                                     .medOrganisasjonsnummer(Organisasjonsnummer.of("88888888"))
                                     .medOrganisasjonsnavn("Dirty Bit AS")
@@ -115,7 +131,15 @@ class PleiepengersyktBarnEndringsmeldingPdfGeneratorTest {
                                                             .medJobberNormaltTimerPerDag(
                                                                 Duration.ofHours(7).plusMinutes(30)
                                                             )
-                                                            .medFaktiskArbeidTimerPerDag(Duration.ofHours(2))
+                                                            .medFaktiskArbeidTimerPerDag(Duration.ofHours(2)),
+                                                        Periode(
+                                                            LocalDate.parse("2023-02-06"),
+                                                            LocalDate.parse("2023-02-09")
+                                                        ) to ArbeidstidPeriodeInfo()
+                                                            .medJobberNormaltTimerPerDag(Duration.ofHours(10))
+                                                            .medFaktiskArbeidTimerPerDag(
+                                                                Duration.ofHours(9).plusMinutes(19).plusSeconds(30)
+                                                            )
                                                     )
                                                 )
                                         ),

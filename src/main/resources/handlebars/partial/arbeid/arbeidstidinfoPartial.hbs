@@ -1,19 +1,17 @@
-<table class="periode_tabell">
+<table class="periode_tabell endringsmelding_arbeidstid_tabell">
     <thead>
     <tr>
-        <th>Uke</th>
-        <th>Periode</th>
-        <th>Normalt</th>
-        <th>I perioden</th>
+        <th class="uke">Uke</th>
+        <th class="periode">Dato</th>
+        <th class="arbeidstid">Timer du jobber</th>
     </tr>
     </thead>
     <tbody>
     {{#each arbeidstidinfo.perioder as |periode|~}}
         <tr>
-            <td>{{periode.periode.uke}}</td>
-            <td>{{periode.periode.fraOgMed}} - {{periode.periode.tilOgMed}}</td>
-            <td>{{periode.arbeidstidPeriodeInfo.jobberNormaltTimerPerUke}}</td>
-            <td>{{periode.arbeidstidPeriodeInfo.faktiskArbeidTimerPerUke}}</td>
+            <td class="uke">{{periode.periode.uke}}</td>
+            <td class="periode">{{periode.periode.fraOgMed}} - {{periode.periode.tilOgMed}}</td>
+            <td class="arbeidstid">{{periode.arbeidstidPeriodeInfo.faktiskArbeidTimerPerUke}}</td>
         </tr>
     {{/each}}
     </tbody>

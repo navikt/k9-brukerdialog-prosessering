@@ -6,6 +6,7 @@ import no.nav.brukerdialog.common.Constants.OSLO_ZONE_ID
 import no.nav.brukerdialog.common.Ytelse
 import no.nav.brukerdialog.meldinger.endringsmelding.domene.PSBEndringsmeldingMottatt
 import no.nav.brukerdialog.pdf.PdfData
+import no.nav.brukerdialog.utils.DateUtils.antallVirkedager
 import no.nav.brukerdialog.utils.DateUtils.somNorskDag
 import no.nav.brukerdialog.utils.DateUtils.somNorskMåned
 import no.nav.brukerdialog.utils.DateUtils.ukeNummer
@@ -45,7 +46,9 @@ class PSBEndringsmeldingPdfData(private val endringsmelding: PSBEndringsmeldingM
             "mottattDato" to DATE_TIME_FORMATTER.format(k9Format.mottattDato),
             "soker" to endringsmelding.søker.somMap(),
             "barn" to ytelse.barn.somMap(endringsmelding.pleietrengendeNavn),
-            "omsorgstilbud" to ytelse.tilsynsordning?.somMap(),
+            "omsorgstilbud" to ytelse.tilsynsordning
+                ?.takeIf { it.perioder.isNotEmpty() }
+                ?.somMap(),
             "ukjenteArbeidsforhold" to when {
                 dataBruktTilUtledning?.ukjenteArbeidsforhold?.isNotEmpty() == true -> dataBruktTilUtledning.ukjenteArbeidsforhold.somMap()
                 else -> null
@@ -127,7 +130,7 @@ class PSBEndringsmeldingPdfData(private val endringsmelding: PSBEndringsmeldingM
     )
 
     private fun NormalArbeidstid.somMap(): Map<String, Any> = mapOf(
-        "timerPerUke" to timerPerUke.formaterString()
+        "timerPerUke" to timerPerUke.somTekst(avkort = false)
     )
 
     fun Arbeidstid.somMap(ukjenteArbeidsforhold: List<UkjentArbeidsforhold>?): Map<String, Any?> = mapOf(
@@ -166,7 +169,7 @@ class PSBEndringsmeldingPdfData(private val endringsmelding: PSBEndringsmeldingM
     fun Map<Periode, ArbeidstidPeriodeInfo>.somMap() = map { entry ->
         mapOf(
             "periode" to entry.key.somMap(),
-            "arbeidstidPeriodeInfo" to entry.value.somMap()
+            "arbeidstidPeriodeInfo" to entry.value.somMap(entry.key)
         )
     }
 
@@ -180,9 +183,10 @@ class PSBEndringsmeldingPdfData(private val endringsmelding: PSBEndringsmeldingM
         "tilOgMed" to DATE_FORMATTER.format(tilOgMed)
     )
 
-    fun ArbeidstidPeriodeInfo.somMap(): Map<String, Any?> = mutableMapOf(
-        "jobberNormaltTimerPerUke" to jobberNormaltTimerPerDag.tilTimerPerUke().formaterString(),
-        "faktiskArbeidTimerPerUke" to faktiskArbeidTimerPerDag.tilTimerPerUke().formaterString()
+    fun ArbeidstidPeriodeInfo.somMap(periode: Periode): Map<String, Any?> = mapOf(
+        "faktiskArbeidTimerPerUke" to faktiskArbeidTimerPerDag
+            .multipliedBy(antallVirkedager(periode.fraOgMed, periode.tilOgMed))
+            .somTekst(avkort = false)
     )
 
     private fun LovbestemtFerie.somMap(): Map<String, Any> {
@@ -202,16 +206,6 @@ class PSBEndringsmeldingPdfData(private val endringsmelding: PSBEndringsmeldingM
     }
 
     private fun LovbestemtFerie.LovbestemtFeriePeriodeInfo.somMap() = mutableMapOf("skalHaFerie" to isSkalHaFerie)
-
-    private fun Duration.formaterString(): String {
-        val totalMinutes = toMinutes()
-        val hours = totalMinutes / 60
-        val minutes = totalMinutes % 60
-        val totalT = hours + (minutes.toDouble() / 60.0)
-        return "${String.format("%.1f", totalT)}t (${hours}t. ${minutes}m.)"
-    }
-
-    private fun Duration.tilTimerPerUke(): Duration = this.multipliedBy(5)
 
     private data class Enkeltdag(
         val dato: LocalDate,
