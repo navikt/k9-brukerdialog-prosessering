@@ -3,10 +3,10 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-	id("org.springframework.boot") version "4.1.2"
+	id("org.springframework.boot") version "4.2.0"
 	id("io.spring.dependency-management") version "1.1.7"
-	kotlin("jvm") version "2.4.21"
-	kotlin("plugin.spring") version "2.4.21"
+	kotlin("jvm") version "2.5.0"
+	kotlin("plugin.spring") version "2.5.0"
 }
 
 group = "no.nav"
@@ -31,26 +31,26 @@ repositories {
 	}
 }
 
-val tokenSupportVersion = "7.1.1"
+val tokenSupportVersion = "7.1.9"
 val jsonassertVersion = "1.5.3"
-val k9FormatVersion = "14.1.2"
+val k9FormatVersion = "14.1.3"
 val ungDeltakelseOpplyserVersjon = "2.12.0"
 val ungBrukerdialigApiVersjon = "1.2.6"
 val springMockkVersion = "5.0.1"
 val logstashLogbackEncoderVersion = "9.0"
 val openhtmltopdfVersion = "1.1.4"
-val handlebarsVersion = "4.5.8"
+val handlebarsVersion = "4.6.1"
 val retryVersion = "2.0.13"
 val awailitilityKotlinVersion = "4.4.0"
-val wiremockVersion = "3.13.2"
-val orgJsonVersion = "20260814"
-val springdocVersion = "3.2.1"
+val wiremockVersion = "3.13.3"
+val orgJsonVersion = "20261213"
+val springdocVersion = "3.3.0"
 val pdfBoxVersion = "3.0.8"
 val imageIOVersion = "3.15.3"
 val fpsakTidsserieVersion = "2.8.0"
-val gcpStorageVersion = "2.79.0"
+val gcpStorageVersion = "2.81.0"
 val auth0Version = "4.6.2"
-val tikaVersion = "4.2.0"
+val tikaVersion = "4.3.0"
 val aivenFakeGCSServerVersion = "0.3.0"
 
 // Tomcat 11.0.27 (Spring Boot 4.1.2/4.1.3) avviser requester med mer enn 10 språk i Accept-Language.
